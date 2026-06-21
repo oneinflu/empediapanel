@@ -37,21 +37,14 @@ const InternshipsTable: React.FC<InternshipsTableProps> = ({ positions, isLoadin
     console.log(`Editing internship with ID: ${positionId}`);
   };
 
-  const getStatusColor = (status: Position["status"]) => {
-    switch (status) {
-      case "Published": return "success";
-      case "Draft": return "warning";
-      case "Closed": return "error";
-      default: return "gray";
-    }
-  };
 
-  const getRecommendationColor = (status: Position["recommendationsStatus"]) => {
+
+  const getRecommendationColor = (status: Position["recommendationsStatus"]): "success" | "warning" | "error" | "light" => {
     switch (status) {
       case "Fresh": return "success";
       case "Stale": return "warning";
       case "Missing": return "error";
-      default: return "gray";
+      default: return "light";
     }
   };
 
@@ -120,36 +113,38 @@ const InternshipsTable: React.FC<InternshipsTableProps> = ({ positions, isLoadin
             <TableBody className="divide-y divide-gray-100 dark:divide-white/[0.05]">
               {positions.map((position) => (
                 <TableRow key={position.id}>
-                  <TableCell className="px-5 py-4 text-start">
-                    <div>
-                      <span className="block font-medium text-gray-800 text-theme-sm dark:text-white/90">
-                        {position.title}
-                        {position.sponsored && (
-                          <Badge size="sm" color="primary" className="ml-2">
-                            Sponsored
-                          </Badge>
-                        )}
-                      </span>
-                      <span className="text-xs text-gray-500 dark:text-gray-400">
-                        {position.company}
-                      </span>
-                      <div className="mt-1 flex items-center gap-2">
-                        <Badge
-                          size="sm"
-                          color={getStatusColor(position.status)}
-                        >
-                          {position.status}
-                        </Badge>
+                  <TableCell className="px-5 py-4 sm:px-6 text-start">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-blue-500 dark:bg-blue-900/20 dark:text-blue-400 font-bold text-lg">
+                        {position.company.charAt(0)}
+                      </div>
+                      <div>
+                        <h3 className="font-medium text-gray-800 dark:text-white/90">
+                          {position.title}
+                        </h3>
+                        <span className="text-theme-xs text-gray-500 dark:text-gray-400">
+                          {position.company}
+                        </span>
                       </div>
                     </div>
                   </TableCell>
+                  <TableCell className="px-5 py-4 sm:px-6 text-start">
+                  <Badge size="sm" color="primary">
+                    {position.type}
+                  </Badge>
+                </TableCell>
                   <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
                     <div className="flex flex-wrap gap-1">
-                      {position.skills.map((skill, index) => (
-                        <Badge key={index} size="sm" color="gray">
+                      {position.skills.slice(0, 2).map((skill, index) => (
+                        <Badge key={index} size="sm" color="light">
                           {skill}
                         </Badge>
                       ))}
+                      {position.skills.length > 2 && (
+                        <Badge size="sm" color="light">
+                          +{position.skills.length - 2}
+                        </Badge>
+                      )}
                     </div>
                   </TableCell>
                   <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
@@ -356,21 +351,39 @@ export default function Internships() {
         title="Internships | Empedia Admin"
         description="Manage internship listings in the Empedia platform"
       />
-      <PageBreadcrumb pageTitle="Internships" />
-      
-      <div className="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-white/[0.03] mb-6">
-        <div className="flex justify-between items-center">
-          <div>
-            <h2 className="text-xl font-semibold text-gray-800 dark:text-white/90">Internships</h2>
-            <p className="mt-2 text-gray-500 dark:text-gray-400">
-              Manage all internship opportunities for students and recent graduates.
-            </p>
+      <div className="mx-auto w-full max-w-[1080px]">
+        <div className="flex items-center justify-between mb-6">
+          <PageBreadcrumb pageTitle="Internships" />
+          <Link to="/internships/add">
+            <Button variant="primary">
+              Add New Internship
+            </Button>
+          </Link>
+        </div>
+
+        <InternshipsTable positions={positions} isLoading={isLoading} />
+
+        {/* Debug: Simulated API Response */}
+        <div className="mt-8 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
+          <div className="bg-gray-100 dark:bg-gray-800 px-4 py-2 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+            <span className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+              Simulated API Response (GET /api/v1/internships)
+            </span>
+            <span className="text-[10px] text-blue-600 bg-blue-100 dark:bg-blue-900/30 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-800">
+              200 OK
+            </span>
           </div>
-          <Button variant="primary">Add New Internship</Button>
+          <div className="bg-gray-900 p-4 overflow-x-auto max-h-96 custom-scrollbar">
+            <pre className="text-xs font-mono text-blue-400 whitespace-pre-wrap">
+              {JSON.stringify({
+                status: "success",
+                count: positions.length,
+                data: positions
+              }, null, 2)}
+            </pre>
+          </div>
         </div>
       </div>
-
-      <InternshipsTable positions={positions} isLoading={isLoading} />
     </>
   );
 }

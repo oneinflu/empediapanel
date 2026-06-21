@@ -24,9 +24,13 @@ import SystemUsers from "./pages/Users/SystemUsers";
 import Companies from "./pages/Users/Companies";
 import JobSeekers from "./pages/Users/JobSeekers";
 import Courses from "./pages/Courses";
+import AddCourse from "./pages/AddCourse";
 import Mentors from "./pages/Mentors";
+import AddMentor from "./pages/AddMentor";
 import Jobs from "./pages/Jobs";
+import AddJob from "./pages/AddJob";
 import Internships from "./pages/Internships";
+import AddInternship from "./pages/AddInternship";
 import Subscribers from "./pages/Subscribers";
 import Roles from "./pages/Settings/Roles";
 import Permissions from "./pages/Settings/Permissions";
@@ -50,9 +54,13 @@ export default function App() {
             
             {/* Main Navigation Pages */}
             <Route path="/courses" element={<Courses />} />
+            <Route path="/courses/add" element={<AddCourse />} />
             <Route path="/mentors" element={<Mentors />} />
+            <Route path="/mentors/add" element={<AddMentor />} />
             <Route path="/jobs" element={<Jobs />} />
+            <Route path="/jobs/add" element={<AddJob />} />
             <Route path="/internships" element={<Internships />} />
+            <Route path="/internships/add" element={<AddInternship />} />
             <Route path="/subscribers" element={<Subscribers />} />
             
             {/* Settings Pages */}

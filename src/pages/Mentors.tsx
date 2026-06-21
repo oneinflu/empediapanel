@@ -347,12 +347,15 @@ export default function Mentors() {
           <div>
             <h2 className="text-xl font-semibold text-gray-800 dark:text-white/90">Mentors</h2>
             <p className="mt-2 text-gray-500 dark:text-gray-400">
-              Manage all mentors and their profiles.
+              Manage all mentors registered on the platform.
             </p>
           </div>
-          <Button variant="primary">Add New Mentor</Button>
+          <Link to="/mentors/add">
+            <Button variant="primary">Add New Mentor</Button>
+          </Link>
         </div>
       </div>
+
 
       <MentorsTable mentors={mentors} isLoading={isLoading} />
     </>

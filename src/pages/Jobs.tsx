@@ -49,7 +49,7 @@ const JobsTable: React.FC<JobsTableProps> = ({ positions, isLoading }) => {
       case "Published": return "success";
       case "Draft": return "warning";
       case "Closed": return "error";
-      default: return "gray";
+      default: return "light";
     }
   };
 
@@ -58,9 +58,13 @@ const JobsTable: React.FC<JobsTableProps> = ({ positions, isLoading }) => {
       case "Fresh": return "success";
       case "Stale": return "warning";
       case "Missing": return "error";
-      default: return "gray";
+      default: return "light";
     }
   };
+
+  if (isLoading) {
+    return <div className="p-6 text-center">Loading...</div>;
+  }
 
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-white/[0.05] dark:bg-white/[0.03]">
@@ -124,16 +128,18 @@ const JobsTable: React.FC<JobsTableProps> = ({ positions, isLoading }) => {
                       <span className="block font-medium text-gray-800 text-theme-sm dark:text-white/90">
                         {position.title}
                         {position.sponsored && (
-                          <Badge size="sm" color="primary" className="ml-2">
-                            Sponsored
-                          </Badge>
+                          <span className="ml-2">
+                            <Badge size="sm" color="primary">
+                              Sponsored
+                            </Badge>
+                          </span>
                         )}
                       </span>
                       <span className="text-xs text-gray-500 dark:text-gray-400">
                         {position.company}
                       </span>
                       <div className="mt-1 flex items-center gap-2">
-                        <Badge size="sm" color="gray">
+                        <Badge size="sm" color="light">
                           {position.type}
                         </Badge>
                         <Badge
@@ -148,7 +154,7 @@ const JobsTable: React.FC<JobsTableProps> = ({ positions, isLoading }) => {
                   <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
                     <div className="flex flex-wrap gap-1">
                       {position.skills.map((skill, index) => (
-                        <Badge key={index} size="sm" color="gray">
+                        <Badge key={index} size="sm" color="light">
                           {skill}
                         </Badge>
                       ))}
@@ -368,11 +374,34 @@ export default function Jobs() {
               Manage all job listings and opportunities.
             </p>
           </div>
-          <Button variant="primary">Add New Position</Button>
+          <Link to="/jobs/add">
+            <Button variant="primary">Add New Position</Button>
+          </Link>
         </div>
       </div>
 
       <JobsTable positions={positions} isLoading={isLoading} />
+
+      {/* Debug: Simulated API Response */}
+      <div className="mt-8 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
+        <div className="bg-gray-100 dark:bg-gray-800 px-4 py-2 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+          <span className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+            Simulated API Response (GET /api/v1/jobs)
+          </span>
+          <span className="text-[10px] text-blue-600 bg-blue-100 dark:bg-blue-900/30 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-800">
+            200 OK
+          </span>
+        </div>
+        <div className="bg-gray-900 p-4 overflow-x-auto max-h-96 custom-scrollbar">
+          <pre className="text-xs font-mono text-blue-400 whitespace-pre-wrap">
+            {JSON.stringify({
+              status: "success",
+              count: positions.length,
+              data: positions
+            }, null, 2)}
+          </pre>
+        </div>
+      </div>
     </>
   );
 }

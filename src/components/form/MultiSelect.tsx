@@ -24,6 +24,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
   const [selectedOptions, setSelectedOptions] =
     useState<string[]>(defaultSelected);
   const [isOpen, setIsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const toggleDropdown = () => {
     if (!disabled) setIsOpen((prev) => !prev);
@@ -44,8 +45,12 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
     onChange?.(newSelectedOptions);
   };
 
+  const filteredOptions = options.filter((option) =>
+    option.text.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   const selectedValuesText = selectedOptions.map(
-    (value) => options.find((option) => option.value === value)?.text || ""
+    (value) => options.find((option) => option.value === value)?.text || value
   );
 
   return (
@@ -54,7 +59,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
         {label}
       </label>
 
-      <div className="relative z-20 inline-block w-full">
+      <div className={`relative inline-block w-full ${isOpen ? "z-50" : "z-20"}`}>
         <div className="relative flex flex-col items-center">
           <div onClick={toggleDropdown} className="w-full">
             <div className="mb-2 flex h-11 rounded-lg border border-gray-300 py-1.5 pl-3 pr-3 shadow-theme-xs outline-hidden transition focus:border-brand-300 focus:shadow-focus-ring dark:border-gray-700 dark:bg-gray-900 dark:focus:border-brand-300">
@@ -130,29 +135,50 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
 
           {isOpen && (
             <div
-              className="absolute left-0 z-40 w-full overflow-y-auto bg-white rounded-lg shadow-sm top-full max-h-select dark:bg-gray-900"
+              className="absolute left-0 z-40 w-full overflow-y-auto bg-white dark:bg-gray-900 rounded-lg shadow-lg top-full max-h-select border border-gray-200 dark:border-gray-700 mt-1"
               onClick={(e) => e.stopPropagation()}
             >
+               <div className="p-2 sticky top-0 bg-white dark:bg-gray-900 z-10 border-b border-gray-100 dark:border-gray-800">
+                <input
+                  type="text"
+                  className="w-full px-3 py-2 text-sm border border-gray-200 rounded-md focus:outline-none focus:border-brand-500 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-200"
+                  placeholder="Search..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onClick={(e) => e.stopPropagation()}
+                />
+              </div>
               <div className="flex flex-col">
-                {options.map((option, index) => (
-                  <div
-                    key={index}
-                    className={`hover:bg-primary/5 w-full cursor-pointer rounded-t border-b border-gray-200 dark:border-gray-800`}
-                    onClick={() => handleSelect(option.value)}
-                  >
+                {filteredOptions.length > 0 ? (
+                    filteredOptions.map((option, index) => (
                     <div
-                      className={`relative flex w-full items-center p-2 pl-2 ${
-                        selectedOptions.includes(option.value)
-                          ? "bg-primary/10"
-                          : ""
-                      }`}
+                        key={index}
+                        className={`hover:bg-primary/5 w-full cursor-pointer border-b border-gray-100 dark:border-gray-800 last:border-0`}
+                        onClick={() => handleSelect(option.value)}
                     >
-                      <div className="mx-2 leading-6 text-gray-800 dark:text-white/90">
-                        {option.text}
-                      </div>
+                        <div
+                        className={`relative flex w-full items-center p-2 pl-2 ${
+                            selectedOptions.includes(option.value)
+                            ? "bg-primary/10 text-brand-600 dark:text-brand-400"
+                            : "text-gray-800 dark:text-white/90"
+                        }`}
+                        >
+                        <div className="mx-2 leading-6">
+                            {option.text}
+                        </div>
+                        {selectedOptions.includes(option.value) && (
+                            <div className="ml-auto mr-2">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                        )}
+                        </div>
                     </div>
-                  </div>
-                ))}
+                    ))
+                ) : (
+                    <div className="p-3 text-sm text-gray-500 text-center">No results found</div>
+                )}
               </div>
             </div>
           )}

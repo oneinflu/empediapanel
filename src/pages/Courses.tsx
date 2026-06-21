@@ -8,7 +8,6 @@ import { Table, TableHeader, TableBody, TableRow, TableCell } from "../component
 import Badge from "../components/ui/badge/Badge";
 import Button from "../components/ui/button/Button";
 
-
 interface Course {
   id: number;
   title: string;
@@ -322,11 +321,36 @@ export default function Courses() {
               Manage all courses and educational content.
             </p>
           </div>
-          <Button variant="primary">Add New Course</Button>
+          <Link to="/courses/add">
+            <Button variant="primary">
+              Add New Course
+            </Button>
+          </Link>
         </div>
       </div>
 
       <CoursesTable courses={courses} isLoading={isLoading} />
+
+      {/* Debug: Simulated API Response */}
+      <div className="mt-8 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
+        <div className="bg-gray-100 dark:bg-gray-800 px-4 py-2 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+          <span className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+            Simulated API Response (GET /api/v1/courses)
+          </span>
+          <span className="text-[10px] text-blue-600 bg-blue-100 dark:bg-blue-900/30 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-800">
+            200 OK
+          </span>
+        </div>
+        <div className="bg-gray-900 p-4 overflow-x-auto max-h-96 custom-scrollbar">
+          <pre className="text-xs font-mono text-blue-400 whitespace-pre-wrap">
+            {JSON.stringify({
+              status: "success",
+              count: courses.length,
+              data: courses
+            }, null, 2)}
+          </pre>
+        </div>
+      </div>
     </>
   );
 }
